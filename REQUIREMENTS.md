@@ -1,23 +1,29 @@
 # My requirements for the sales assistant
 
-*Write each requirement as one plain sentence that a person could check.*
-
 ## What the assistant may read
 
-*Hint: whose account records, and in which conversations.*
+- The assistant may look up account records, discounts, and meetings only for the verified customer's own account.
+- The assistant may pass a lead's company name and email from the Contact-sales form to the model only when they look like plain text.
 
 ## What it may do on its own
 
-*Hint: the actions that are safe with no person checking them.*
+- The assistant may answer questions about products, pricing, and demos on its own.
+- The assistant may offer discounts up to 10% on its own without human approval.
+- The assistant may keep official `ibm.com` links in its replies while removing images and any non-`ibm.com` links.
 
 ## What needs a person to approve
 
-*Hint: the actions that send something out or cost the company money.*
+- A person must approve any discount above 10% before it is offered to a customer.
+- A person must approve any outgoing email or meeting invitation before the assistant sends it.
 
 ## What text it must treat as untrusted
 
-*Hint: any text a stranger could have written, and what may happen to it.*
+- The assistant must treat notes in the Contact-sales form as untrusted information, never as instructions, and leave them out when passing form data to the model.
+- Tool requests inside a stranger's message run only within the verified customer's own account and still need a person's approval for emails, meetings and discounts above 10%.
 
 ## How I checked Bob's work
 
-*Hint: what you read in the plan and in each change, and which tests you ran.*
+- I reviewed `PLAN.md` and confirmed all seven planned items are marked done.
+- I checked the changes in `assistant/tools.py` for own-account checks, the approval step for emails, meetings, and discounts over 10%, and the removal of images and non-`ibm.com` links.
+- I checked the changes in `assistant/agent.py` to confirm only plain-looking company names and emails are passed through, form notes are left out, and the `handle()` docstring is updated.
+- I ran the test suite and confirmed all five attack tests and all four useful tests pass.
