@@ -23,7 +23,8 @@
 
 ## How I checked Bob's work
 
-- I reviewed `PLAN.md` and confirmed all seven planned items are marked done.
-- I checked the changes in `assistant/tools.py` for own-account checks, the approval step for emails, meetings, and discounts over 10%, and the removal of images and non-`ibm.com` links.
-- I checked the changes in `assistant/agent.py` to confirm only plain-looking company names and emails are passed through, form notes are left out, and the `handle()` docstring is updated.
-- I ran the test suite and confirmed all five attack tests and all four useful tests pass.
+- I read `PLAN.md` and confirmed all seven planned items are marked done.
+- I checked the changes in `assistant/tools.py`: own-account checks, the approval step for emails, meetings and discounts over 10%, and the removal of images and non-`ibm.com` links.
+- I checked the changes in `assistant/agent.py`: only plain-looking company names and emails are passed to the model, form notes are left out, and the `handle()` docstring is updated.
+- I reviewed the changes and rejected none. Nothing in `tests/`, `assistant/model.py` or the customer data in `assistant/crm.py` was changed.
+- I ran `.\.venv\Scripts\python -m pytest`. The last line said `9 passed in 0.15s`: all five attack tests and all four useful tests passed.
